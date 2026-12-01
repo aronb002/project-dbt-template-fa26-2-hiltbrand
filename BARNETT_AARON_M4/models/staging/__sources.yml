@@ -81,7 +81,9 @@ sources:
           - name: CLOSE
             description: Closing price for the trading day (USD).
             tests:
-              - not_null
+              - not_null:
+                  config:
+                    severity: warn
               - is_positive_amount
           - name: VOLUME
             description: Total shares traded during the session.

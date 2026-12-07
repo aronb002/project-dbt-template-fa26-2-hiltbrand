@@ -44,3 +44,13 @@ models:
       - name: LAST_TRADE_DATE
         tests:
           - not_null
+      - name: RETURN_VOLATILITY
+        description: "Standard deviation of daily percentage return (PCT_CHANGE) per symbol."
+      - name: AVG_DAILY_RETURN_PCT
+        description: "Average daily percentage return (PCT_CHANGE) per symbol."
+      - name: UP_DAYS
+        description: "Count of trading days with positive DAILY_CHANGE."
+      - name: DOWN_DAYS
+        description: "Count of trading days with negative DAILY_CHANGE."
+      - name: SENTIMENT_SCORE
+        description: "Snowflake Cortex AI sentiment score (-1 to +1) computed on aggregated news headlines per symbol."

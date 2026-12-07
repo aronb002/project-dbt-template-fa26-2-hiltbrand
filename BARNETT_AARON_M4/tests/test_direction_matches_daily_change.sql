@@ -8,6 +8,9 @@ select
     DAILY_CHANGE,
     DIRECTION
 from {{ ref('fct_daily_stocks') }}
-where (DIRECTION = 'UP' and DAILY_CHANGE <= 0)
+where DAILY_CHANGE is null
+   or DIRECTION is null
+   or (DIRECTION = 'UP' and DAILY_CHANGE <= 0)
    or (DIRECTION = 'DOWN' and DAILY_CHANGE >= 0)
    or (DIRECTION = 'FLAT' and DAILY_CHANGE != 0)
+   or DIRECTION not in ('UP', 'DOWN', 'FLAT')
